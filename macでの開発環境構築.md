@@ -15,6 +15,8 @@ java7/8, tomcat7/8 それぞれ全組み合わせでできた．
 # 手順
 ## eclipse svn alpaca
 適当にやってください．alpaca_ansだとパスの関係なのかnotfoundだった．特に調べてない．
+* Eclipseのインストールと日本語化 (http://kengo92i.hatenablog.jp/entry/2015/10/19/204045)
+* EclipseのTomcatプラグインのインストール (http://kengo92i.hatenablog.jp/entry/2015/10/20/164619)
 
 ## jdk
 Oracle公式より拾ってきてインストール．

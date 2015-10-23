@@ -1,0 +1,13 @@
+Welcome to the norakore wiki!
+
+### aws console
+* https://cspiral2015.signin.aws.amazon.com/console
+
+### チームサーバ
+* public DNS: ec2-54-92-99-23.ap-northeast-1.compute.amazonaws.com
+  - ユーザ: ec2-user
+* jenkins: http://ec2-54-92-99-23.ap-northeast-1.compute.amazonaws.com/jenkins/
+* tomcat: http://ec2-54-92-99-23.ap-northeast-1.compute.amazonaws.com/tomcat/
+
+### trello
+* https://trello.com

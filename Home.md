@@ -6,8 +6,9 @@ Welcome to the norakore wiki!
 ### チームサーバ
 * public DNS: ec2-54-92-99-23.ap-northeast-1.compute.amazonaws.com
   - ユーザ: ec2-user
+* norakore: http://ec2-54-92-99-23.ap-northeast-1.compute.amazonaws.com/norakore/web/
 * jenkins: http://ec2-54-92-99-23.ap-northeast-1.compute.amazonaws.com/jenkins/
-* tomcat: http://ec2-54-92-99-23.ap-northeast-1.compute.amazonaws.com/tomcat/
+* tomcat: http://ec2-54-92-99-23.ap-northeast-1.compute.amazonaws.com:8080/
 
 ### trello
 * https://trello.com

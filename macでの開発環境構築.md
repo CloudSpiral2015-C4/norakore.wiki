@@ -1,6 +1,10 @@
-20151017 inomoto
+pbl.zip相当の環境をmacに構築する
 
 # やったこと
+
+* jdk, tomcat, httpd, mongoをインストール
+* localhost/*/apiでtomcatのapiにアクセスできるようにする
+* httpdでworkspace上の*/webにアクセスできるようにする
 
 macでjdkとtomcatをインストールして，alpacaをビルド -> tomcatからAPIアクセスをできるようにした．  
 java7/8, tomcat7/8 それぞれ全組み合わせでできた．  
@@ -8,9 +12,15 @@ java7/8, tomcat7/8 それぞれ全組み合わせでできた．
 
 ただし，デプロイサーバではjava7, tomcat7が動いているのでこだわりがなければこの構成のがよさげ．
 
-## 環境
-* Macbook Air Mid 2013
-* El Capitan
+## 各種バージョンなど
+デプロイサーバではそれぞれ以下のバージョンになっているので，ここでもそれに合わせる．
+
+* httpd 2.2
+* java 7
+* tomcat 7
+
+java / tomcatについては，java7/8, tomcat7/8 それぞれ全組み合わせでできたが，
+特にこだわりがなければデプロイサーバに合わせるといいと思う．
 
 # 手順
 ## eclipse svn alpaca
@@ -37,9 +47,40 @@ tomcatにCORSフィルターのライブラリをセットアップする．
 
 tomcatのパスは適当に読み替えてください．
 
+
+## httpd
+こちらもbrewにて．
+
+    $ brew install homebrew/apache/httpd22
+
+### ポート変更
+brewのhttpdはデフォルトのポートが8080になっているので，普通の80に変更する．
+
+`/usr/local/etc/apache2/2.2/httpd.conf`  
+` Listen 8080 -> Listen 80`
+
+### /webへのアクセス
+workspaceの/web/にアクセスできるようにする．
+
+理想的にはhttpd.confでaliasを設定すべきだが，パーミッションとかでうまく行かなかったので
+DocumentRootにシンボリックリンクを貼って対応する．
+
+以下は`~/Documents/norakore`がプロジェクトのディレクトリになっている場合．
+
+    $ mkdir /usr/local/var/www/htdocs/norakore  
+    $ ln -s ~/Documents/norakore/web /usr/local/var/www/htdocs/norakore
+
+### httpdの起動 / 再起動
+
+    $ sudo apachectl start
+    $ sudo apachectl restart
+
+
 ## mongodb
     $ brew install mongodb
     $ mongod --config /usr/local/etc/mongod.conf --fork  # mongod起動
+
+
 
 # 結果
 以下のAPIが動いた．

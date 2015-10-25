@@ -18,15 +18,12 @@ java / tomcatについては，java7/8, tomcat7/8 それぞれ全組み合わせ
 特にこだわりがなければデプロイサーバに合わせるといいと思う．
 
 # 手順
-## eclipse svn alpaca
-適当にやってください．alpaca_ansだとパスの関係なのかnotfoundだった．特に調べてない．
-* Eclipseのインストールと日本語化 (http://kengo92i.hatenablog.jp/entry/2015/10/19/204045)
-* EclipseのTomcatプラグインのインストール (http://kengo92i.hatenablog.jp/entry/2015/10/20/164619)
 
 ## jdk
 Oracle公式より拾ってきてインストール．
 * http://www.oracle.com/technetwork/jp/java/javase/downloads/jdk7-downloads-1880260.html
 * http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html
+
 
 ## tomcat
 brewで拾ってくる．
@@ -77,9 +74,5 @@ DocumentRootにシンボリックリンクを貼って対応する．
 
 
 
-# 結果
-以下のAPIが動いた．
-* http://localhost:8080/alpaca/api/report
-* http://localhost:8080/alpaca/api/like
-
-ただ，mongo初回起動の時は微妙にうまく行かず，APIを叩いたあとにmongodをkillしないとレスポンスがこなかった．
+# memo
+mongo初回起動の時はAPIの動作が微妙にうまく行かず，APIを叩いたあとにmongodをkillしないとレスポンスがこなかった．

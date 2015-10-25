@@ -68,7 +68,7 @@ DocumentRootにシンボリックリンクを貼って対応する．
 以下は`~/Documents/norakore`がプロジェクトのディレクトリになっている場合．
 
     $ mkdir /usr/local/var/www/htdocs/norakore  
-    $ ln -s ~/Documents/norakore/web /usr/local/var/www/htdocs/norakore
+    $ ln -s ~/Documents/norakore/web /usr/local/var/www/htdocs/norakore/
 
 ### httpdの起動 / 再起動
 

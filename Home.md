@@ -1,5 +1,8 @@
 Welcome to the norakore wiki!
 
+### norakore
+http://ec2-54-92-99-23.ap-northeast-1.compute.amazonaws.com/norakore/web/
+
 ### aws console
 * https://cspiral2015.signin.aws.amazon.com/console
 

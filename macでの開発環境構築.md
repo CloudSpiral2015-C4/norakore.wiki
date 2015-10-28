@@ -62,6 +62,17 @@ DocumentRootにシンボリックリンクを貼って対応する．
     $ mkdir /usr/local/var/www/htdocs/norakore  
     $ ln -s ~/Documents/norakore/web /usr/local/var/www/htdocs/norakore/
 
+
+### tomcatへのアクセス
+Port80でtomcatにアクセスする．
+
+`/usr/local/etc/apache2/2.2/conf.d/proxy_ajp.conf (new file)`  
+
+```
+# for tomcat
+ProxyPassMatch ^/(.*)/api/(.*) ajp://localhost:8009/$1/api/$2
+```
+
 ### httpdの起動 / 再起動
 
     $ sudo apachectl start

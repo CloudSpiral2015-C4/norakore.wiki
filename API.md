@@ -4,18 +4,18 @@
 簡易にゃばたーのリストを取得する．  
 フッターの「スキャにゃー」ボタン押したとき，または「探すページ」の入力フォームに場所を記入した後に「探す」ボタンを押したときに使用
 
-### parameters [GET]
+#### parameters [GET]
 * double lon: 現在位置（緯度）
 * double lat: 現在位置（経度）
 
-### return
+#### return
 + object NyavatarList
   + "list": [
     - object Nyavatar
     - object Nyavatar
     - ... ]
 
-### 使用例
+#### 使用例
 
 ```
 request: [GET] /nyavatar?lon=34.7&lat=135.5
@@ -26,15 +26,15 @@ response: [JSON]
 ]}
 ```
 
-### 処理
-#### サーバ
+#### 処理
+##### サーバ
 1. クエリとして受け取った「現在位置」を使って、決められた半径（緯度経度が±0.01°）の円内にいるにゃばたーオブジェクト全てをNyavatarsコレクションから取得
 2. 取得したにゃばたーオブジェクトのリストをList&lt;Nyavatar>に変換して戻り値として返す
 
-#### クライアント
+##### クライアント
 　1.戻り値の中から写真IDとアイコンIDを使ってAPIを投げて、全ての戻り値を使って「簡易にゃばたーリスト」を画面に表示
 
-### 備考
+#### 備考
 サーチ範囲の大きさはサーバ側で指定する．現在はテスト用に超広範囲になっている．
 
 
@@ -42,10 +42,10 @@ response: [JSON]
 ユーザの所有しているにゃばたーを簡易にゃばたーのリストとして返す．
 フッターの「Myにゃばたー」ボタンを押したときに使用．
 
-### parameters [GET]
+#### parameters [GET]
 * String userID: 検索されるユーザのユーザID
 
-### return
+#### return
 /nyavatarと同等
 + object NyavatarList
   + "list": [
@@ -53,7 +53,7 @@ response: [JSON]
     - object Nyavatar
     - ... ]
 
-### 使用例
+#### 使用例
 
 ```
 request: [GET] /mynyavatar?userID=testUser
@@ -64,30 +64,30 @@ response: [JSON]
 ]}
 ```
 
-### 処理
-#### サーバ
+#### 処理
+##### サーバ
 1. クエリとして受け取った「ユーザＩＤ」を使って、Usersコレクションの中からユーザオブジェクトを取得
 2. ユーザオブジェクトの所持にゃばたーIDのリスト（nyavatars）を使って、Nyavatarsコレクションの中から所持にゃばたーオブジェクトを全て取得
 3. 取得したにゃばたーオブジェクトをList<Nyavatar>に変換して戻り値として返す
 
-#### クライアント
+##### クライアント
 1. 戻り値の中から写真IDとアイコンIDを使ってAPIを投げて、全ての戻り値を使って「Myにゃばたーリストページ」を画面に表示
 
-### 備考
+#### 備考
 
 
 ## /nyavatardetail
 指定したにゃばたーIDのにゃばたー（詳細）を取得する．  
 「Myにゃばたーページ」で任意のにゃばたーをタップ（クリック）したときに使用
 
-### parameters [GET]
+#### parameters [GET]
 * String nyavatarID: 取得するにゃばたーのID
 * String userID: 検索されるユーザのユーザID
 
-### return
+#### return
 + object NyavatarDetail
 
-### 使用例
+#### 使用例
 
 ```
 request: [GET] /nyavatardetail?nyavatarID=56337a80f8c3624575b05c0c&?userID=testUser
@@ -95,17 +95,17 @@ response: [JSON]
 {"date":"2015-10-30T21:58:57.958+09:00","iconID":"nullID","isLiked":"false","like":"0","location":{"lat":"0.0","lon":"0.0"},"lostCatID":"nullID","name":"にゃんこたろうう","nyavatarID":"56336991f8c362456cb8884d","pictureID":"56336991f8c362456bb8884d","say":"お腹すいたにゃぁ～","type":"黒猫"}
 ```
 
-### 処理
-#### サーバ
+#### 処理
+##### サーバ
 1. クエリとして受け取ったにゃばたーIDを使って、Nyavatarsコレクションの中からにゃばたーオブジェクトを取得
 2. 取得したにゃばたーオブジェクトのlikeUsersの中にクエリとして受け取ったuserIDがあれば、NyavatarDetailのisLikedをtrueにする
 3. 取得したにゃばたーオブジェクトのadvertisingIDがnullじゃなければ、NyavatarDetailのsayを広告（文章）に、nullならにゃばたーオブジェクトのsayをNyavatarDetailのsayにする
 4. にゃばたーオブジェクト詳細（NyavatarDetail）を戻り値として返す
 
-#### クライアント
+##### クライアント
 1. 戻り値の中から写真IDとアイコンIDを使ってAPIを投げて、全ての戻り値を使って「Myにゃばたー詳細ページ」を画面に表示
 
-### 備考
+#### 備考
 
 
 
@@ -113,7 +113,7 @@ response: [JSON]
 新規にゃばたーを登録（アップロード）する．  
 「アップロードページ」で「アップロード」ボタンを押したとき、ユーザが「もしかしてこの猫？」の中のどれも選択しなかったときに使用
 
-### parameters [POST]
+#### parameters [POST]
 登録したいにゃばたーの情報
 + String userID: ユーザID
 + String name: 猫名前
@@ -122,11 +122,11 @@ response: [JSON]
 + double lon: 位置情報（緯度）
 + double lat: 位置情報（経度）
 
-### return
+#### return
 * String nyavatarID: にゃばたーID
 * int bonitos: かつお数
 
-### 使用例
+#### 使用例
 
 ```
 request: [POST] /register
@@ -136,8 +136,8 @@ response: [JSON]
 ]}
 ```
 
-### 処理
-#### サーバ
+#### 処理
+##### サーバ
 1. クエリとして受け取ったpictureをPicturesコレクションに追加
 2. にゃばたーミニアイコンを選定（猫種類に合ったやつ）し、Iconsコレクションに追加
 3. 猫写真ID、にゃばたーミニアイコンID、猫名前、猫種類、位置情報、アップロード時間をにゃばたーオブジェクトに追加
@@ -147,14 +147,14 @@ response: [JSON]
 7. Usersコレクションの中からアップロードユーザのユーザオブジェクトを取得し、そのユーザオブジェクトのnyavatarsにアップロードされたにゃばたーオブジェクトのIDを追加
 8. 戻り値として、アップロードされたにゃばたーオブジェクトのIDと、ランダムなかつお数を返す（その際、Usersコレクションのbonitosを追加することを忘れずに）
 
-#### クライアント
+##### クライアント
 1. 戻り値のにゃばたーIDをクエリとして、’ nyavatardetail ‘ APIを投げる
 2. 戻り値の中の写真IDをクエリとして’ pic ’ APIを投げる、
      アイコンIDをクエリとして’ icon ’ APIを投げる
 3. 全ての戻り値を画面に表示（「このにゃばたーゲットしたよ！」）
 4. 戻り値のかつお数分だけ、画面上の「現在かつお数」に追加
 
-### 備考
+#### 備考
 
 
 
@@ -165,12 +165,12 @@ response: [JSON]
 
 ## /sample
 
-### parameters [GET]
+#### parameters [GET]
 
 
-### return
+#### return
 
-### 使用例
+#### 使用例
 
 ```
 request: [GET] /mynyavatar?userID=testUser
@@ -179,11 +179,11 @@ response: [JSON]
 ]}
 ```
 
-### 処理
-#### サーバ
+#### 処理
+##### サーバ
 
-#### クライアント
+##### クライアント
 
-### 備考
+#### 備考
 
 -->

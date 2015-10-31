@@ -109,38 +109,80 @@ response: [JSON]
 
 
 
+## /register
+新規にゃばたーを登録（アップロード）する．  
+「アップロードページ」で「アップロード」ボタンを押したとき、ユーザが「もしかしてこの猫？」の中のどれも選択しなかったときに使用
+
+### parameters [POST]
+登録したいにゃばたーの情報
++ String userID: ユーザID
++ String name: 猫名前
++ String type: 猫種類（不明有り⇒その際は、「この猫何猫API」を使用））
++ String picture: 猫写真（BASE64に変換後）
++ double lon: 位置情報（緯度）
++ double lat: 位置情報（経度）
+
+### return
+* String nyavatarID: にゃばたーID
+* int bonitos: かつお数
+
+### 使用例
+
+```
+request: [POST] /register
+{"userID": "testUser", "name": "にゃんこたろう", "type": "黒猫", "picture": "data:image/jepg;base64, ...", "lon": 34.7, "lat": 135.5}
+response: [JSON]
+
+]}
+```
+
+### 処理
+#### サーバ
+1. クエリとして受け取ったpictureをPicturesコレクションに追加
+2. にゃばたーミニアイコンを選定（猫種類に合ったやつ）し、Iconsコレクションに追加
+3. 猫写真ID、にゃばたーミニアイコンID、猫名前、猫種類、位置情報、アップロード時間をにゃばたーオブジェクトに追加
+4. 猫がしゃべるセリフを決定して、にゃばたーオブジェクトに追加
+5. ネコサーチAPIを位置情報をクエリとして投げて、アップロードされた猫情報と似てる猫があれば、その迷子猫情報が載ったサイトURLをにゃばたーオブジェクトに追加
+6. にゃばたーオブジェクトをNyavatarsコレクションに追加
+7. Usersコレクションの中からアップロードユーザのユーザオブジェクトを取得し、そのユーザオブジェクトのnyavatarsにアップロードされたにゃばたーオブジェクトのIDを追加
+8. 戻り値として、アップロードされたにゃばたーオブジェクトのIDと、ランダムなかつお数を返す（その際、Usersコレクションのbonitosを追加することを忘れずに）
+
+#### クライアント
+1. 戻り値のにゃばたーIDをクエリとして、’ nyavatardetail ‘ APIを投げる
+2. 戻り値の中の写真IDをクエリとして’ pic ’ APIを投げる、
+     アイコンIDをクエリとして’ icon ’ APIを投げる
+3. 全ての戻り値を画面に表示（「このにゃばたーゲットしたよ！」）
+4. 戻り値のかつお数分だけ、画面上の「現在かつお数」に追加
+
+### 備考
+
+
+
+
+
 
 <!---
 
 ## /sample
-このページのAPIドキュメントのスケルトン．
 
 ### parameters [GET]
-* String userID: 検索されるユーザのユーザID
+
 
 ### return
-+ object NyavatarList
-  + "list": [
-    - object Nyavatar
-    - ... ]
 
 ### 使用例
 
 ```
 request: [GET] /mynyavatar?userID=testUser
 response: [JSON]
-{"list":[
-  {"date":"2015-10-30T23:11:12.033+09:00","iconID":"nullID","like":"0","location":{"lat":"0.0","lon":"0.0"},"lostCatID":"nullID","name":"arch","nyavatarID":"56337a80f8c3624575b05c0c","pictureID":"56337a80f8c3624574b05c0c"}
+
 ]}
 ```
 
 ### 処理
 #### サーバ
-1. a
-2. b
 
 #### クライアント
-1. ax
 
 ### 備考
 

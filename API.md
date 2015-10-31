@@ -73,7 +73,6 @@ response: [JSON]
 ##### クライアント
 1. 戻り値の中から写真IDとアイコンIDを使ってAPIを投げて、全ての戻り値を使って「Myにゃばたーリストページ」を画面に表示
 
-#### 備考
 
 
 ## /nyavatardetail
@@ -104,8 +103,6 @@ response: [JSON]
 
 ##### クライアント
 1. 戻り値の中から写真IDとアイコンIDを使ってAPIを投げて、全ての戻り値を使って「Myにゃばたー詳細ページ」を画面に表示
-
-#### 備考
 
 
 
@@ -154,10 +151,43 @@ response: [JSON]
 3. 全ての戻り値を画面に表示（「このにゃばたーゲットしたよ！」）
 4. 戻り値のかつお数分だけ、画面上の「現在かつお数」に追加
 
-#### 備考
 
 
+## /user
+ユーザ情報を取得する．  
+「ログインページ」で「ログイン」ボタンを押したとき、または、メインページ（猫部屋ページ）に戻ってきたときに使用．
+ページ遷移の度に呼び出してもいいかも（アイテム交換、にゃばたーアップロードとか、リアルタイムにユーザ情報は変更されるため）
 
+#### parameters [GET]
+* String userID: ユーザID
+
+#### return
++ object UserResult
+  - String userID: ユーザID
+  - String name: ユーザ名
+  - int bonitos: 所持かつお数
+  - list iconidList: [ iconID1, iconID2, ... ]
+  - list itemidList: [ itemID1, itemID2, ... ]
+
+#### 使用例
+
+```
+request: [GET] /user?userID=testUser
+response: [JSON]
+{"userID": "user0001", "name": "てすとユーザ", "bonitos": 1345, "iconidList": ["icon0001","icon0002","",...], itemidList: ["item0001","item0002","",...]}
+```
+
+#### 処理
+##### サーバ
+1. クエリとして受け取ったuserIDを使って、Usersコレクションの中から一致するユーザオブジェクトを取得する
+2. 取得したユーザオブジェクトのnyavatarsを使って所持にゃばたーのミニアイコンIDリストを取得
+3. 取得したユーザオブジェクトのitemidsを使って所持アイテムのIDリストを作成（ユーザオブジェクトのitemsは所持個数を把握するために重複アリになってるので、List<itemID>を作成するときは重複ナシにする）
+4. userID, name, bonitos, iconidList, itemidListを戻り値として返す
+
+##### クライアント
+1. 戻り値のuserID, name, bonitosを画面に表示（メインページ（猫部屋ページ））
+2. List<userID>を使用して’ icon ’ APIを投げてミニアイコン画像を取得し、猫部屋に表示 
+3. フッターの「アイテム」ボタンを押されるときのために、itemidsは大事に持っておく
 
 
 

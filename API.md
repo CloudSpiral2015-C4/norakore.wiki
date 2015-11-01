@@ -183,6 +183,39 @@ response: [JSON]
 
 
 
+## (未実装) /similaritycat
+アップロードされた猫情報に類似したにゃばたーを返す．  
+「アップロードページ」で「アップロード」ボタンを押したとき、または、にゃばたーリストを表示している画面で「見つけた」ボタンを押したときに使用
+
+#### parameters [POST]
+* String picture: BASE64でエンコード後の猫写真データ
+* double lon: 現在位置（緯度）
+* double lat: 現在位置（経度）
+* String type: 猫種類（不明有り⇒その際は、「この猫何猫API」を使用）
+
+#### return
++ list similarityNyavatarList: [object Nyavatar, ...]
+
+#### 使用例
+
+```
+request: [POST] /similaritycat
+{"picture": "data:image/jepg;base64, ...", "lon": 34.7, "lat": 135.5, "type": "アメリカン・ショートヘアー"}
+response: [JSON]
+{"similarityNyavatarList": [{ nyavatarID: "567a88...", name: "にゃんたろう", pictureID: "5625cd...", ... }, {}, {},...]}
+]}
+```
+
+#### 処理
+##### サーバ
+1. クエリとして受け取ったパラメータ達を使って、Nyavatarsコレクションの中から、類似したにゃばたーオブジェクトを取得
+2. 取得したにゃばたーオブジェクトをList<SimilarityNyavatar>に変換して戻り値として返す
+
+##### クライアント
+1. 戻り値として受け取ったにゃばたーリストを画面に表示（’picture’APIを投げる）
+2. ユーザが表示したにゃばたーリストのうちどれかをタップしたなら、’ find ’ APIへ。どれもタップしなければ、’ register ’ APIへ
+
+
 
 
 # ユーザ関連

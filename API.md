@@ -257,6 +257,47 @@ response: [JSON]
 3. フッターの「アイテム」ボタンを押されるときのために、itemidsは大事に持っておく
 
 
+## /registeruser
+ユーザを新規登録する.  
+「ユーザ登録ページ」で「登録」ボタンを押したときに使用.  
+
+#### parameters [POST]
+* String userID: ユーザID
+* String name: ユーザ名（表示名）
+* String pass: パスワード
+* String verificationPass: 確認用パスワード
+
+#### return
++ object UserResult
+  - String userID: ユーザID
+  - String name: ユーザ名
+  - int bonitos: 所持かつお数
+  - list iconidList: [ iconID1, iconID2, ... ]
+  - list itemidList: [ itemID1, itemID2, ... ]
+
+#### 使用例
+
+```
+request: [POST] /registeruser
+{ "userID": "insertUser", "name": "いんさーとゆーざ", "pass": "testPass", "verificationPass": "testPass" }
+response: [JSON]
+{"bonitos":"0","name":"いんさーとゆーざ","userID":"insertUser"}
+※ iconidListとitemidList　は必ずnull
+```
+
+#### 処理
+##### サーバ
+1. 書式チェック
+2. パスワードと確認用パスワードのチェック
+3. userIDの重複チェック
+4. Usersコレクションにユーザオブジェクトを追加（その際、nyavatarsとitemsは”[]”、sardinesは0、userTypeは”user”となる）
+5. userIDとpassを使って ‘ user ’ APIを投げて、戻り値をそのまま返す
+
+##### クライアント
+1. ユーザ登録に成功しなかった場合は、その旨を表示
+1. ユーザ登録に成功した場合は、’ user ’ APIを投げたときと同じ
+
+
 ## /scanya
 スキャにゃーを実行したユーザが取得したにゃばたーを返す.  
 「スキャにゃーページ」で「スキャにゃー」ボタンを押したときに使用

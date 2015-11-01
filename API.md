@@ -192,6 +192,41 @@ response: [JSON]
 3. フッターの「アイテム」ボタンを押されるときのために、itemidsは大事に持っておく
 
 
+## /scanya
+スキャにゃーを実行したユーザが取得したにゃばたーを返す
+「スキャにゃーページ」で「スキャにゃー」ボタンを押したときに使用
+
+#### parameters [POST]
++ String userID: ユーザID
++ double lon: 位置情報（緯度）
++ double lat: 位置情報（経度）
++ String itemID: 使用したアイテムID
+
+#### return
+* String nyavatarID: にゃばたーID
+* int bonitos: かつお数
+
+#### 使用例
+
+```
+request: [POST] /scanya
+{ "userID": "scanyaUser", "lon": 135.69, "lat": 34.72, "itemID": "nullID" }
+response: [JSON]
+{ "bonitos": "10", "nyavatarID": "5634420531b1b0e4f6a4777f" }
+]}
+```
+
+#### 処理
+##### サーバ
+1. クエリとして受け取ったlon,latを使って、スキャにゃー候補となるにゃばたーの中から確率ルーレット（はずれあり）を回す（その際、すでに手に入れているにゃばたーであれば、「はずれ」とする）（ちなみに、itemIDが「またたび」のIDであれば、「はずれ」なし）
+2. どれかのにゃばたーに当たった場合、userIDに一致するユーザオブジェクトをUsersコレクションの中から取得し、nyavatarsに当たったにゃばたーオブジェクトのIDを追加
+3. 当たったにゃばたーオブジェクトのにゃばたーIDと、ランダムないわし数を戻り値として返す（その際、Usersコレクションのsardinesを追加することを忘れずに）
+3. どれにも当たらなかった場合、nyavatarID="nullID", bonitos=0 を返す
+
+##### クライアント
+1. 戻り値としてのにゃばたーIDがnullじゃなければ、’ nyavatardetail ’ APIを投げて、NyavatarDetailの内容を画面に表示（「このにゃばたーゲットしたよ！」）
+2. 戻り値のいわし数を画面上の「現在いわし数」に表示
+3. nyavatarIDがnullIDなら、「あんにゃうん」だっけ。　その辺はあんじょうしてくれｂ
 
 <!---
 

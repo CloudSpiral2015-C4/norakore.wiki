@@ -89,7 +89,7 @@ response: [JSON]
 #### 使用例
 
 ```
-request: [GET] /nyavatardetail?nyavatarID=56337a80f8c3624575b05c0c&?userID=testUser
+request: [GET] /nyavatardetail?nyavatarID=56337a80f8c3624575b05c0c&userID=testUser
 response: [JSON]
 {"date":"2015-10-30T21:58:57.958+09:00","iconID":"nullID","isLiked":"false","like":"0","location":{"lat":"0.0","lon":"0.0"},"lostCatID":"nullID","name":"にゃんこたろうう","nyavatarID":"56336991f8c362456cb8884d","pictureID":"56336991f8c362456bb8884d","say":"お腹すいたにゃぁ～","type":"黒猫"}
 ```

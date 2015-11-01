@@ -224,7 +224,7 @@ response: [JSON]
 3. どれにも当たらなかった場合、nyavatarID="nullID", bonitos=0 を返す
 
 ##### クライアント
-1. 戻り値としてのにゃばたーIDがnullじゃなければ、’ nyavatardetail ’ APIを投げて、NyavatarDetailの内容を画面に表示（「このにゃばたーゲットしたよ！」）
+1. 戻り値としてのにゃばたーIDがnullIDじゃなければ、’ nyavatardetail ’ APIを投げて、NyavatarDetailの内容を画面に表示（「このにゃばたーゲットしたよ！」）
 2. 戻り値のいわし数を画面上の「現在いわし数」に表示
 3. nyavatarIDがnullIDなら、「あんにゃうん」だっけ。　その辺はあんじょうしてくれｂ
 

@@ -152,6 +152,38 @@ response: [JSON]
 4. 戻り値のかつお数分だけ、画面上の「現在かつお数」に追加
 
 
+## /like
+にゃばたーの「likeUsers（お気に入り登録したユーザIDリスト）」にユーザを追加．  
+「Myにゃばたー詳細ページ」で「いいね」ボタンを押したときに使用
+
+#### parameters [GET]
+* String nyavatarID
+* String userID
+
+#### return
+* int like
+
+#### 使用例
+
+```
+request: [GET] /like?nyavatarID=56337a80f8c3624575b05c0c&userID=testUser
+response: [JSON]
+{"like": 100}
+]}
+```
+
+#### 処理
+##### サーバ
+1. クエリとして受け取ったnyavatarIDと一致するにゃばたーオブジェクトのlikeUsersにuserIDを追加
+2. likeUsersの個数を戻り値として返す
+
+##### クライアント
+0. にゃばたーオブジェクト詳細(NyavatarDetail)のisLikedがtrueなら、「いいね」ボタンは押せない
+1. 受け取ったlikeを画面に反映させる
+
+
+
+
 
 # ユーザ関連
 

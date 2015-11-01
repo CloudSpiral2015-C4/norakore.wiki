@@ -213,7 +213,7 @@ request: [POST] /scanya
 { "userID": "scanyaUser", "lon": 135.69, "lat": 34.72, "itemID": "nullID" }
 response: [JSON]
 { "bonitos": "10", "nyavatarID": "5634420531b1b0e4f6a4777f" }
-]}
+
 ```
 
 #### 処理

@@ -3,6 +3,8 @@
 
 ## 利用方法
 1. ユーザ登録をしてuser/passを取得する
+  * メールアドレス空欄でも通った
+  * チーム用としてaws.consoleと同じuser/passで登録しました
 2. http://whatcat.ap.mextractr.net/api_query に上記ユーザをbasic認証で追加し，判定したい画像のバイナリをPOSTする
 
 ## memo

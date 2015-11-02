@@ -5,6 +5,9 @@ Welcome to the norakore wiki!
 * develop: [/norakore-develop/web/](http://ec2-52-192-35-206.ap-northeast-1.compute.amazonaws.com/norakore-develop/web/)
 * api: [/norakore-api/web/](http://ec2-52-192-35-206.ap-northeast-1.compute.amazonaws.com/norakore-api/web/)
 
+### サーバステータス
+* [webapps / free](http://ec2-52-192-35-206.ap-northeast-1.compute.amazonaws.com/cgi-bin/webapps)
+
 ### aws console
 * https://cspiral2015.signin.aws.amazon.com/console
 

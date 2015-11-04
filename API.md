@@ -412,6 +412,36 @@ response: [JSON]
 
 
 
+# アイテム関連
+
+## /itemids
+全アイテムのIDリストを取得する．  
+フッターの「ショップ」ボタンを押したときに使用
+
+#### parameters [GET]
+なし
+
+#### return
+* list itemids: 全アイテムのIDリスト
+  - ["itemid1", "itemid2", "itemid3", ...]
+
+#### 使用例
+
+```
+request: [GET] /itemids
+response: [JSON]
+{itemidList:  ["itemid1", "itemid2", "itemid3", ...]}
+]}
+```
+
+#### 処理
+##### サーバ
+1. ItemsコレクションのIDだけを取得し、List<itemID>を作成
+2. itemidsを戻り値として返す
+
+##### クライアント
+1. 戻り値のitemidsを使用して ‘ item ’ APIを投げて、戻り値のアイテムデータを画面に表示
+
 
 
 

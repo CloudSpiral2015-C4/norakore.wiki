@@ -217,6 +217,79 @@ response: [JSON]
 
 
 
+## (未実装) /find
+にゃばたーの最終発見時刻を更新し、ユーザににゃばたーをプレゼント．  
+にゃばたーリストを表示している画面で「見つけた」ボタンを押した後に'findcheck'APIを投げてtrueだったとき、または、「アップロードページ」で「アップロード」ボタンを押した後に「もしかしてこの猫？」リストのうちどれかをタップした時に使用
+
+#### parameters [GET]
+* String nyavatarID: にゃばたーID
+* String userID: ユーザID
+
+#### return
+* String nyavatarID: にゃばたーID
+* int bonitos: かつお数
+
+#### 使用例
+
+```
+request: [GET] /find?nyavatarID=56337a80f8c3624575b05c0c&userID=testUser
+response: [JSON]
+{"nyavatarID": "nya0001", "bonitos": 15}
+]}
+```
+
+#### 処理
+##### サーバ
+1. クエリとして受け取ったnyavatarIDと一致するにゃばたーオブジェクトをNyavatarsコレクションの中から取得
+2. 取得したにゃばたーオブジェクトのdateを現在時刻に変更
+3. そのにゃばたーオブジェクトのnyavatarIDをユーザオブジェクトのnyavatarsに追加
+4. ランダムなかつお数をユーザオブジェクトのbonitosに追加
+5. そのnyavatarIDとランダムなかつお数を戻り値として返す
+
+##### クライアント
+1. 戻り値のnyavatarIDを使用して’ nyavatardetail ’ APIを投げて、戻り値を使って画面に表示（「このにゃばたーゲットしたよ！」）
+2. 戻り値のかつお数分だけ、画面上の「現在かつお数」に追加
+
+
+
+## /findcheck
+「見つけた」ボタンを押されたにゃばたーと、ユーザが写真ライブラリから選択した猫写真が類似しているかどうかをチェックして、'find'APIに投げる  
+「見つけた」ボタンを押したときに使用（にゃばたーアップロード時の「もしかしてこの猫？」で選択された場合は、このAPIは呼ばれない）
+
+#### parameters [GET]
+* String nyavatarID: にゃばたーID
+* String userID: ユーザID
+* String pictureData: BASE64エンコード後の猫写真データ
+* double lon: 現在位置（緯度）
+* double lat: 現在位置（経度）
+
+
+#### return
+* api/findの戻り値 or null
+
+#### 使用例
+
+```
+request: [POST] /findcheck
+{"nyavatarID": "nya0001", "UserID": "user0001", "pictureData": "data:image/jepg;base64...", "lon": 34.7, "lat": 135.5}
+response: [JSON]
+{"nyavatarID": "nya0001", "bonitos": 15} or null
+]}
+```
+
+#### 処理
+##### サーバ
+1. クエリとして受け取ったnyavatarIDと一致するにゃばたーオブジェクトをNyavatarsコレクションの中から取得
+2. 取得したにゃばたーオブジェクトとpictureDataやlocationが類似していれば、userIDとnyavatarIDを使って’ find ’ APIを投げる
+3. 類似していなければ、nullを戻り値として返す
+
+##### クライアント
+1. 戻り値がnullなら、「写真ライブラリから選択された猫写真は、選択されたにゃばたーと類似していない」旨を表示
+2. 戻り値がnullでないなら、"find"APIのときと同じ
+
+
+
+
 
 # ユーザ関連
 
@@ -336,38 +409,9 @@ response: [JSON]
 
 
 
-## (未実装) /find
-にゃばたーの最終発見時刻を更新し、ユーザににゃばたーをプレゼント．  
-にゃばたーリストを表示している画面で「見つけた」ボタンを押した後に'findcheck'APIを投げてtrueだったとき、または、「アップロードページ」で「アップロード」ボタンを押した後に「もしかしてこの猫？」リストのうちどれかをタップした時に使用
 
-#### parameters [GET]
-* String nyavatarID: にゃばたーID
-* String userID: ユーザID
 
-#### return
-* String nyavatarID: にゃばたーID
-* int bonitos: かつお数
 
-#### 使用例
-
-```
-request: [GET] /find?nyavatarID=56337a80f8c3624575b05c0c&userID=testUser
-response: [JSON]
-{"nyavatarID": "nya0001", "bonitos": 15}
-]}
-```
-
-#### 処理
-##### サーバ
-1. クエリとして受け取ったnyavatarIDと一致するにゃばたーオブジェクトをNyavatarsコレクションの中から取得
-2. 取得したにゃばたーオブジェクトのdateを現在時刻に変更
-3. そのにゃばたーオブジェクトのnyavatarIDをユーザオブジェクトのnyavatarsに追加
-4. ランダムなかつお数をユーザオブジェクトのbonitosに追加
-5. そのnyavatarIDとランダムなかつお数を戻り値として返す
-
-##### クライアント
-1. 戻り値のnyavatarIDを使用して’ nyavatardetail ’ APIを投げて、戻り値を使って画面に表示（「このにゃばたーゲットしたよ！」）
-2. 戻り値のかつお数分だけ、画面上の「現在かつお数」に追加
 
 
 

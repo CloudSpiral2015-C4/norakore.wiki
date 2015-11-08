@@ -371,6 +371,43 @@ response: [JSON]
 1. ユーザ登録に成功した場合は、’ user ’ APIを投げたときと同じ
 
 
+
+## /login
+ユーザIDとパスワードを指定して認証を行う．
+
+#### parameters [GET]
+* String userID: ユーザID
+* String pass: パスワード
+
+#### return
++ object VerifyResult
+  - String userID: リクエストしたユーザID
+  - bool result: 認証の可否
+  - String message: 結果メッセージ
+
+#### 使用例
+
+```
+request: [GET] /login?userID=testUser&pass=password
+response: [JSON]
+{"userID": "testUser", "result": true, "message": "ログインに成功しました"}
+]}
+```
+
+```
+request: [GET] /login?userID=testUser&pass=invalidpass
+response: [JSON]
+{"userID": "testUser", "result": false, "message": "パスワードが一致しません"}
+]}
+```
+
+#### 処理
+##### サーバ
+
+##### クライアント
+
+
+
 ## /scanya
 スキャにゃーを実行したユーザが取得したにゃばたーを返す.  
 「スキャにゃーページ」で「スキャにゃー」ボタンを押したときに使用

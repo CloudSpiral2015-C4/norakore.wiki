@@ -303,12 +303,12 @@ DBから指定された にゃばたーを削除する．
 ```
 request: [GET] /removenyavatar?nyavatarID=563eb89357c3b0e46817658a
 response: [JSON]
-"success"
+ "success"
 ```
 ```
 request: [GET] /removenyavatar?nyavatarID=563eb89357c3b0e46817658a&userID=testUser
 response: [JSON]
-"success"
+ "success"
 ```
 
 #### 処理
@@ -318,8 +318,8 @@ response: [JSON]
 2. エラー無く終わった場合"success"を返す
 
 #### 備考
-userID を指定しなかった場合は、指定したにゃばたーを持つユーザ全てのMyにゃばたーリストから削除した後、にゃばたー本体を削除
-userID を指定した場合は、そのユーザの持つMyにゃばたーリストの中から指定されたにゃばたーを削除
+userID を指定しなかった場合は、指定したにゃばたーを持つユーザ全てのMyにゃばたーリストから削除した後、にゃばたー本体を削除．  
+userID を指定した場合は、そのユーザの持つMyにゃばたーリストの中から指定されたにゃばたーを削除.
 
 
 

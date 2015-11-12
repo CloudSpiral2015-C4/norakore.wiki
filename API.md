@@ -287,7 +287,39 @@ response: [JSON]
 1. 戻り値がnullなら、「写真ライブラリから選択された猫写真は、選択されたにゃばたーと類似していない」旨を表示
 2. 戻り値がnullでないなら、"find"APIのときと同じ
 
+## /removenyavatar
+DBから指定された にゃばたーを削除する. 
+クライアントアプリには実装せず、DBを操作するために使用. 
 
+#### parameters [GET]
+* String nyavatarID: 削除したいにゃばたーID
+* String userID: ユーザID
+
+#### return
+"success" or エラーメッセージ
+
+#### 使用例
+
+```
+request: [GET] /removenyavatar?nyavatarID=563eb89357c3b0e46817658a
+response: [JSON]
+"success"
+```
+```
+request: [GET] /removenyavatar?nyavatarID=563eb89357c3b0e46817658a&userID=testUser
+response: [JSON]
+"success"
+```
+
+#### 処理
+##### サーバ
+1. userIDがnullでない場合、指定されたユーザの持つnyavatarListの中から指定されたにゃばたーを削除
+1. userIDがnullの場合、指定されたにゃばたーを持つユーザ全てに対してnyavatarListの中からにゃばたーを削除した後、DBからにゃばたーを削除
+2. エラー無く終わった場合"success"を返す
+
+#### 備考
+userID を指定しなかった場合は、指定したにゃばたーを持つユーザ全てのMyにゃばたーリストから削除した後、にゃばたー本体を削除
+userID を指定した場合は、そのユーザの持つMyにゃばたーリストの中から指定されたにゃばたーを削除
 
 
 

@@ -288,8 +288,8 @@ response: [JSON]
 2. 戻り値がnullでないなら、"find"APIのときと同じ
 
 ## /removenyavatar
-DBから指定された にゃばたーを削除する.　　
-クライアントアプリには実装せず、DBを操作するために使用. 
+DBから指定された にゃばたーを削除する．  
+クライアントアプリには実装せず、DBを操作するために使用
 
 #### parameters [GET]
 * String nyavatarID: 削除したいにゃばたーID
